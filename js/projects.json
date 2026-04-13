@@ -3,40 +3,42 @@
 
       {
         "title": "CtrlD",
-        "description": "A comprehensive Django-based productivity tracking application that enables users to create collaborative study/work rooms, manage sessions, track todos, and monitor progress through detailed statistics and leaderboards.",
-        "image": "/img/project-img/ctrld/image.png",
-        "tech": ["Django", "DRF", "HTML", "PostgreSQL"],
-        "github": "https://github.com/Pr45H4nt/autocv",
-        "demo": "https://ctrld.pythonanywhere.com/"
+        "description": "A full-stack collaborative productivity tracking platform where teams create rooms, run tracked sessions, log tasks, and compete on live leaderboards. Features a JWT-secured REST API, 3 custom middleware layers, event-driven Django signals architecture, and 120+ test cases.",
+        "image": "/img/CTRL D/rooms_view.png",
+        "tech": ["Django 5", "DRF", "PostgreSQL", "JWT"],
+        "github": "https://github.com/Pr45H4nt/ctrld",
+        "demo": "https://ctrld.pythonanywhere.com/",
+        "detailUrl": "/projects/ctrld/"
       },
 
       {
         "title": "AutoCV",
-        "description": "AutoCV is a powerful Django-based web application designed to simplify the resume creation process. It allows users to quickly and efficiently build professional resumes by filling out a series of intuitive forms, and then download them in various customizable styles.",
-        "image": "https://github.com/Pr45H4nt/AutoCV/raw/main/images/forms.png",
-        "tech": ["Django", "DRF", "HTML", "Bootstrap"],
+        "description": "A full-stack resume builder with a multi-step form wizard covering Personal Info, Education, Experience, Projects, Skills, and Achievements. 6 professionally designed templates with one-click PDF export via WeasyPrint. Built with pure Django — no third-party UI frameworks.",
+        "image": "/img/AutoCV/homepage.png",
+        "tech": ["Django", "Python", "WeasyPrint", "HTML/CSS"],
         "github": "https://github.com/Pr45H4nt/autocv",
-        "demo": ""
+        "demo": "",
+        "detailUrl": "/projects/autocv/"
       },
 
       {
-        "title": "Say Something",
-        "description": "I created a Django-based social media web application that allows users to perform various CRUD operations. The application also features a commenting system, which allows users to interact with one another. Additionally, the application has a robust user authentication system that ensures that only authorized users can access the platform. The web application is designed for opinion posting, allowing users to express their thoughts and ideas on various topics.",
-        "image": "/img/project-img/say_something/saysomething.png",
-        "tech": ["Django", "DRF", "HTML", "Bootstrap"],
+        "title": "SaySomething",
+        "description": "A full-featured Django social media platform for sharing opinions and ideas. Features complete CRUD posts, interactive commenting, like/dislike reactions, and secure user authentication — built end-to-end with Django's MVT architecture.",
+        "image": "/img/SaySomething/feed.png",
+        "tech": ["Django", "Python", "SQLite", "JavaScript"],
         "github": "https://github.com/Pr45H4nt/socialmediaweb",
-        "demo": ""
-      },
-      {
-        "title": "Personal Blogging Platform",
-        "description": "I have developed a personal blogging web application that allows users to create and publish various types of content. This dynamic platform includes essential features such as a comment section and more. To enhance its functionality, I integrated an API using Django Rest Framework, enabling seamless communication between the front-end and back-end components. With this innovative web app, users can share their thoughts, engage in discussions through comments, and enjoy a user-friendly experience while managing their content.",
-        "image": "/img/project-img/trr/trr.png",
-        "tech": ["Django", "DRF", "HTML", "Bootstrap"],
-        "github": "https://github.com/Pr45H4nt/therantroom",
-        "demo": "#"
+        "demo": "",
+        "detailUrl": "/projects/saysomething/"
       }
     ],
     "otherProjects": [
+      {
+        "title": "Personal Blogging Platform",
+        "description": "A personal blogging web application with a comment section, content management, and Django REST Framework API integration for seamless frontend-backend communication.",
+        "tech": ["Django", "DRF", "HTML", "Bootstrap"],
+        "github": "https://github.com/Pr45H4nt/therantroom",
+        "demo": null
+      },
       {
         "title": "JobMailer-AI",
         "description": "JobMailer-AI is an automated job application system that helps streamline the process of sending personalized internship/job inquiries to multiple companies. It combines web scraping, AI-powered content generation, and automated email handling to efficiently reach out to potential employers.",
@@ -74,7 +76,7 @@
       },
       {
         "title": "Terminal Text Editor",
-        "description": "One of my earliest project, oldSchool Text Editor is a terminal-based text editor with a classic, typewriter-inspired interface. Built from scratch, this editor provides essential functionalities such as file opening, editing, saving, and features like undo and redo—all without the use of external libraries or resources.",
+        "description": "One of my earliest projects, oldSchool Text Editor is a terminal-based text editor with a classic, typewriter-inspired interface. Built from scratch, this editor provides essential functionalities such as file opening, editing, saving, and features like undo and redo—all without the use of external libraries or resources.",
         "tech": ["Python"],
         "github": "https://github.com/Pr45H4nt/OLDSCHOOL-text-editor",
         "demo": null

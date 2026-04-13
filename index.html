@@ -1181,6 +1181,239 @@
                 font-size: 2.8rem;
             }
         }
+
+        /* ====================================
+           HERO ENHANCEMENTS
+        ==================================== */
+        #hero-canvas {
+            position: absolute;
+            top: 0; left: 0;
+            width: 100%; height: 100%;
+            z-index: 0;
+            pointer-events: none;
+        }
+
+        .hero-layout {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 3rem;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-content { flex: 1; min-width: 0; }
+
+        /* Glitch keyframes for hero title (switched in via JS after fadeIn) */
+        @keyframes name-glitch {
+            0%, 87%, 100% { text-shadow: none; transform: none; }
+            89% { text-shadow: 4px 0 rgba(0,204,255,0.9), -4px 0 rgba(255,107,107,0.7); transform: translateX(-3px); }
+            91% { text-shadow: -4px 0 rgba(0,255,136,0.9), 4px 0 rgba(255,107,107,0.7); transform: translateX(3px) skewX(-2deg); }
+            93% { text-shadow: 2px 0 rgba(0,204,255,0.6); transform: translateX(-1px); }
+            95% { text-shadow: none; transform: none; }
+        }
+
+        /* Role typewriter line */
+        .hero-role-line {
+            font-size: 1.6rem;
+            color: var(--gray);
+            margin-bottom: 1.5rem;
+            font-weight: 500;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 0.6s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+            flex-wrap: wrap;
+        }
+
+        .hero-role-dynamic {
+            color: var(--primary);
+            font-weight: 700;
+        }
+
+        .hero-cursor-inline {
+            display: inline-block;
+            width: 3px; height: 1.3em;
+            background: var(--primary);
+            margin-left: 1px;
+            vertical-align: text-bottom;
+            animation: blink 0.75s step-end infinite;
+        }
+
+        /* CTA row */
+        .hero-cta-row {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1s;
+            margin-bottom: 2.5rem;
+        }
+
+        .btn-secondary-hero {
+            display: inline-flex;
+            align-items: center;
+            color: var(--gray);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.9rem;
+            border-bottom: 1px solid transparent;
+            transition: var(--transition);
+            padding-bottom: 2px;
+            letter-spacing: 0.5px;
+        }
+        .btn-secondary-hero:hover {
+            color: var(--primary);
+            border-bottom-color: var(--primary);
+        }
+
+        /* Stats bar */
+        .hero-stats-bar {
+            display: flex;
+            align-items: center;
+            gap: 2rem;
+            flex-wrap: wrap;
+            opacity: 0;
+            animation: fadeInUp 0.8s ease forwards 1.2s;
+        }
+
+        .hero-stat-item { display: flex; flex-direction: column; }
+
+        .hero-stat-num {
+            font-size: 1.9rem;
+            font-weight: 800;
+            font-family: 'Fira Code', monospace;
+            color: var(--primary);
+            line-height: 1;
+        }
+
+        .hero-stat-lbl {
+            font-size: 0.74rem;
+            color: var(--gray);
+            margin-top: 0.25rem;
+            letter-spacing: 0.5px;
+        }
+
+        .hero-stat-divider {
+            width: 1px;
+            height: 38px;
+            background: rgba(255,255,255,0.08);
+        }
+
+        /* Terminal widget */
+        .hero-terminal-widget {
+            width: 375px;
+            flex-shrink: 0;
+            background: rgba(6, 15, 30, 0.92);
+            border: 1px solid rgba(0, 255, 136, 0.18);
+            border-radius: 14px;
+            overflow: hidden;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+            box-shadow:
+                0 30px 70px rgba(0,0,0,0.55),
+                0 0 0 1px rgba(255,255,255,0.03),
+                inset 0 1px 0 rgba(255,255,255,0.04);
+            opacity: 0;
+            animation: fadeInRight 0.9s ease forwards 1.4s;
+        }
+
+        .htw-header {
+            display: flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.82rem 1.1rem;
+            background: rgba(0,0,0,0.45);
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+
+        .htw-dot {
+            width: 11px; height: 11px;
+            border-radius: 50%; flex-shrink: 0;
+        }
+        .htw-red    { background: #ff5f57; }
+        .htw-yellow { background: #febc2e; }
+        .htw-green  { background: #28c840; }
+
+        .htw-name {
+            color: var(--gray);
+            font-family: 'Fira Code', monospace;
+            font-size: 0.72rem;
+            margin-left: 0.3rem;
+        }
+
+        .htw-body {
+            padding: 1.2rem 1.3rem;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.79rem;
+            line-height: 1.85;
+            min-height: 235px;
+        }
+
+        .htw-line { display: flex; gap: 0.5rem; align-items: baseline; }
+        .htw-prompt  { color: var(--primary); flex-shrink: 0; }
+        .htw-cmd     { color: var(--lighter); }
+        .htw-out     { color: var(--gray); }
+        .htw-green-t { color: var(--primary); }
+        .htw-cyan-t  { color: var(--secondary); }
+        .htw-yellow-t{ color: #febc2e; }
+
+        /* Floating code tags */
+        .hero-float-tag {
+            position: absolute;
+            font-family: 'Fira Code', monospace;
+            font-size: 0.7rem;
+            pointer-events: none;
+            opacity: 0;
+            animation: float-tag-up linear infinite;
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        @keyframes float-tag-up {
+            0%   { transform: translateY(0); opacity: 0; }
+            6%   { opacity: 0.18; }
+            88%  { opacity: 0.12; }
+            100% { transform: translateY(-92vh); opacity: 0; }
+        }
+
+        /* ====================================
+           ABOUT ENHANCEMENTS
+        ==================================== */
+        .about-achievement-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.7rem;
+            padding: 0.58rem 1.3rem;
+            background: linear-gradient(135deg, rgba(0,255,136,0.07), rgba(0,204,255,0.07));
+            border: 1px solid rgba(0,255,136,0.22);
+            border-radius: 8px;
+            margin-bottom: 2.2rem;
+            font-size: 0.9rem;
+            color: var(--light);
+            font-weight: 500;
+        }
+        .about-achievement-badge strong { color: var(--primary); font-weight: 700; }
+
+        /* ====================================
+           RESPONSIVE ADDITIONS
+        ==================================== */
+        @media (max-width: 1100px) {
+            .hero-terminal-widget { display: none; }
+        }
+        @media (max-width: 768px) {
+            .hero-stats-bar { gap: 1.2rem; }
+            .hero-stat-num  { font-size: 1.5rem; }
+            .hero-role-line { font-size: 1.3rem; }
+        }
+        @media (max-width: 480px) {
+            .hero-cta-row   { gap: 1rem; }
+            .hero-stats-bar { gap: 0.9rem; }
+            .hero-stat-divider { display: none; }
+        }
     </style>
 </head>
 <body>
@@ -1213,20 +1446,64 @@
 
     <!-- Hero Section -->
     <section class="hero" id="home">
+        <canvas id="hero-canvas"></canvas>
         <div class="container">
-            <div class="hero-content">
-                <p class="hero-subtitle">Hello World, my name is</p>
-                <h1 class="hero-title">Prashant Paneru.</h1>
-                <h2 class="hero-description">I build things for the backend.</h2>
-                <p class="hero-text">
-                    I'm a backend developer specializing in building robust server-side applications
-                    and RESTful APIs. Currently, I'm focused on creating scalable web solutions
-                    with Python and Django that solve real-world problems.
-                </p>
-                <a href="#projects" class="btn hero-btn">Check out my work <i class="fas fa-arrow-right" style="margin-left:8px"></i></a>
+            <div class="hero-layout">
+
+                <!-- Left: Text Content -->
+                <div class="hero-content">
+                    <p class="hero-subtitle">Hello World, my name is</p>
+                    <h1 class="hero-title">Prashant Paneru.</h1>
+
+                    <div class="hero-role-line">
+                        <span>I </span>
+                        <span class="hero-role-dynamic" id="hero-role">build backends.</span>
+                        <span class="hero-cursor-inline"></span>
+                    </div>
+
+                    <p class="hero-text">
+                        Backend developer from Kathmandu building scalable Django systems,
+                        REST APIs, and automation tools. Freelancing and studying BIT —
+                        shipping real things while still in college.
+                    </p>
+
+                    <div class="hero-cta-row">
+                        <a href="#projects" class="btn">See My Work <i class="fas fa-arrow-right" style="margin-left:8px"></i></a>
+                        <a href="mailto:personal4prash@gmail.com" class="btn-secondary-hero">Say Hello →</a>
+                    </div>
+
+                    <div class="hero-stats-bar">
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-num">2+</span>
+                            <span class="hero-stat-lbl">Years Coding</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-num">10+</span>
+                            <span class="hero-stat-lbl">Projects Shipped</span>
+                        </div>
+                        <div class="hero-stat-divider"></div>
+                        <div class="hero-stat-item">
+                            <span class="hero-stat-num">🥈</span>
+                            <span class="hero-stat-lbl">Hackathon '24</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right: Terminal Widget -->
+                <div class="hero-terminal-widget">
+                    <div class="htw-header">
+                        <span class="htw-dot htw-red"></span>
+                        <span class="htw-dot htw-yellow"></span>
+                        <span class="htw-dot htw-green"></span>
+                        <span class="htw-name">prashant@portfolio ~ %</span>
+                    </div>
+                    <div class="htw-body" id="htw-body"></div>
+                </div>
+
             </div>
         </div>
-        <div class="hero-scroll">
+        <div class="hero-scroll" style="z-index:2;">
             <span class="hero-scroll-text mono">Scroll Down</span>
             <i class="fas fa-chevron-down hero-scroll-icon"></i>
         </div>
@@ -1235,38 +1512,50 @@
     <!-- About Section -->
     <section class="section" id="about">
         <div class="container">
-            <h2 class="section-title"><span class="number">01.</span> About Me</h2>
-            <div class="about-content">
-                <div class="about-text">
-                    <p>
-                        Hi there! I’m Prashant, a web developer who loves turning ideas into functional online experiences.
-                    </p>
-                    
-                    <p>
-                        Today, I specialize in designing and implementing scalable backend systems and APIs that solve real-world problems efficiently.
-                        I’ve had the opportunity to contribute toward innovative projects where I focused on optimizing data workflows and enhancing system performance.
-                        Outside of coding, I feed my curiosity with readings and reflections on philosophy, psychology, and physics subjects that continually inspire
-                        my approach to both technology and thoughtful problem-solving.
-                    </p>
+            <h2 class="section-title animate"><span class="number">01.</span> About Me</h2>
 
+            <div class="about-achievement-badge animate">
+                <span>🥈</span>
+                <span>First Runner-up — <strong>Ascol Hackathon 2024</strong></span>
+            </div>
+
+            <div class="about-content">
+                <div class="about-text animate">
                     <p>
-                        I’m always eager to learn and experiment with emerging technologies. When I’m away from the screen, you might find me diving into a new book,
-                        exploring ideas, or gently explaining to relatives that backend magic, unfortunately, doesn’t extend to fixing hardware!
+                        Hi, I’m Prashant — a backend developer based in Kathmandu, Nepal. I build things that
+                        run on servers: APIs, automation tools, scrapers, and systems that actually solve problems.
                     </p>
-                    <p>Here are a few skills I've been working with recently:</p>
+                    <p>
+                        My core stack is Django and its ecosystem. I’ve engineered custom middleware layers,
+                        JWT-secured REST APIs, event-driven architectures with Django signals, and shipped 120+
+                        tests for production systems. I completed an internship at
+                        <span class="highlight">Parsedom</span> (Toronto-based), building scrapers for 20+ websites
+                        and contributing to Django backend development. Since then I’ve been freelancing on
+                        Parsedom &amp; Fiverr — web dev, bots, and scrapers.
+                    </p>
+                    <p>
+                        Currently studying <span class="highlight">B.IT at Patan Multiple Campus</span> (GPA: 3.55/4)
+                        while actively shipping real projects. I believe the best way to learn is to build something,
+                        break it, and figure out why.
+                    </p>
+                    <p>
+                        Outside of code: philosophy, physics, and mathematics. Also perpetually explaining to relatives
+                        that "works with computers" does not mean I can fix their printer.
+                    </p>
+                    <p>Technologies I’ve been working with recently:</p>
                     <ul class="about-tech-list">
-                        <li class="about-tech-item">Backend Engineering</li>
-                        <li class="about-tech-item">API Development</li>
-                        <li class="about-tech-item">Web Automation</li>
-                        <li class="about-tech-item">Web Scraping</li>
-                        <li class="about-tech-item">Data Science</li>
-                        <li class="about-tech-item">Bot Development</li>
-                        <li class="about-tech-item">Scripting</li>
-                        <li class="about-tech-item">Leetcode (of course)</li>
+                        <li class="about-tech-item">Django &amp; Django REST Framework</li>
+                        <li class="about-tech-item">PostgreSQL &amp; SQLite</li>
+                        <li class="about-tech-item">JWT Auth &amp; Custom Permissions</li>
+                        <li class="about-tech-item">Web Scraping (Scrapy, BS4)</li>
+                        <li class="about-tech-item">Automation &amp; Bot Building</li>
+                        <li class="about-tech-item">Data Analysis (Pandas, NumPy)</li>
+                        <li class="about-tech-item">C / C++ / Python</li>
+                        <li class="about-tech-item">Leetcode (religiously)</li>
                     </ul>
                 </div>
-                <div class="about-image-wrapper">
-                    <img src="https://lh3.googleusercontent.com/a/ACg8ocIpGV6xFFnxgwYfo6eATjVI9TTgJsmk5Yjaj2_XhI4Wc6jymqU=s346-c-no" alt="Prashant Paneru" class="about-image">
+                <div class="about-image-wrapper animate">
+                    <img src="img/my pic.jpeg" alt="Prashant Paneru" class="about-image">
                 </div>
             </div>
         </div>
@@ -1310,24 +1599,29 @@
     // Function to render featured projects
     function renderFeaturedProjects(projects) {
         const container = document.getElementById('featured-projects-container');
-        
+
         projects.forEach(project => {
-            const techTags = project.tech.map(tech => 
+            const techTags = project.tech.map(tech =>
                 `<span class="tech-tag">${tech}</span>`
             ).join('');
-            
-            const demoLink = project.demo ? 
-                `<a href="${project.demo}" class="project-link" target="_blank"><i class="fas fa-external-link-alt"></i></a>` : '';
-            
+
+            const demoLink = project.demo ?
+                `<a href="${project.demo}" class="project-link" target="_blank" title="Live Demo"><i class="fas fa-external-link-alt"></i></a>` : '';
+
+            const detailLink = project.detailUrl ?
+                `<a href="${project.detailUrl}" class="project-link" title="View Details"><i class="fas fa-images"></i></a>` : '';
+
             const html = `
                 <div class="featured-project animate">
                     <div class="featured-project-content">
                         <div class="featured-project-image">
+                            ${project.detailUrl ? `<a href="${project.detailUrl}">` : ''}
                             <img src="${project.image}" alt="${project.title}">
+                            ${project.detailUrl ? '</a>' : ''}
                         </div>
                         <div class="featured-project-details">
                             <p class="featured-project-label">Featured Project</p>
-                            <h3 class="featured-project-title">${project.title}</h3>
+                            <h3 class="featured-project-title">${project.detailUrl ? `<a href="${project.detailUrl}" style="text-decoration:none;color:inherit;">${project.title}</a>` : project.title}</h3>
                             <div class="featured-project-description">
                                 ${project.description}
                             </div>
@@ -1335,14 +1629,16 @@
                                 ${techTags}
                             </div>
                             <div class="featured-project-links">
-                                <a href="${project.github}" class="project-link" target="_blank"><i class="fab fa-github"></i></a>
+                                <a href="${project.github}" class="project-link" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
                                 ${demoLink}
+                                ${detailLink}
                             </div>
+                            ${project.detailUrl ? `<div style="margin-top:1.5rem;"><a href="${project.detailUrl}" style="color:var(--primary);font-family:'Fira Code',monospace;font-size:0.9rem;text-decoration:none;border-bottom:1px solid rgba(0,255,136,0.3);padding-bottom:2px;transition:all 0.3s ease;" onmouseover="this.style.borderColor='var(--primary)'" onmouseout="this.style.borderColor='rgba(0,255,136,0.3)'">View full details &amp; screenshots →</a></div>` : ''}
                         </div>
                     </div>
                 </div>
             `;
-            
+
             container.innerHTML += html;
         });
     }
@@ -1901,6 +2197,165 @@
             console.log("%c👋 Hello there, curious developer!", "font-size: 20px; font-weight: bold; color: #00ff88;");
             console.log("%cLooking for Easter eggs? Try the Konami code: ↑↑↓↓←→←→BA", "color: #ccd6f6;");
             console.log("%cFeel free to reach out if you'd like to connect!", "color: #8892b0;");
+
+            // =============================================
+            // HERO CANVAS — particle network
+            // =============================================
+            const heroCanvas = document.getElementById('hero-canvas');
+            if (heroCanvas) {
+                const hCtx = heroCanvas.getContext('2d');
+                let hW, hH, hParticles = [];
+
+                function resizeHeroCanvas() {
+                    hW = heroCanvas.width  = heroCanvas.offsetWidth;
+                    hH = heroCanvas.height = heroCanvas.offsetHeight;
+                }
+                resizeHeroCanvas();
+                window.addEventListener('resize', resizeHeroCanvas);
+
+                class HeroParticle {
+                    constructor() { this.reset(); }
+                    reset() {
+                        this.x  = Math.random() * hW;
+                        this.y  = Math.random() * hH;
+                        this.vx = (Math.random() - 0.5) * 0.4;
+                        this.vy = (Math.random() - 0.5) * 0.4;
+                        this.r  = Math.random() * 1.6 + 0.4;
+                        this.a  = Math.random() * 0.4 + 0.06;
+                    }
+                    update() {
+                        this.x += this.vx; this.y += this.vy;
+                        if (this.x < 0 || this.x > hW || this.y < 0 || this.y > hH) this.reset();
+                    }
+                    draw() {
+                        hCtx.beginPath();
+                        hCtx.arc(this.x, this.y, this.r, 0, Math.PI * 2);
+                        hCtx.fillStyle = `rgba(0,255,136,${this.a})`;
+                        hCtx.fill();
+                    }
+                }
+
+                for (let i = 0; i < 60; i++) hParticles.push(new HeroParticle());
+
+                (function heroLoop() {
+                    hCtx.clearRect(0, 0, hW, hH);
+                    hParticles.forEach(p => { p.update(); p.draw(); });
+                    for (let i = 0; i < hParticles.length; i++) {
+                        for (let j = i + 1; j < hParticles.length; j++) {
+                            const dx = hParticles[i].x - hParticles[j].x;
+                            const dy = hParticles[i].y - hParticles[j].y;
+                            const d  = Math.sqrt(dx * dx + dy * dy);
+                            if (d < 120) {
+                                hCtx.beginPath();
+                                hCtx.moveTo(hParticles[i].x, hParticles[i].y);
+                                hCtx.lineTo(hParticles[j].x, hParticles[j].y);
+                                hCtx.strokeStyle = `rgba(0,255,136,${0.06 * (1 - d / 120)})`;
+                                hCtx.lineWidth = 0.5;
+                                hCtx.stroke();
+                            }
+                        }
+                    }
+                    requestAnimationFrame(heroLoop);
+                })();
+
+                // Switch hero-title to glitch animation after fadeIn finishes
+                setTimeout(() => {
+                    const title = document.querySelector('.hero-title');
+                    if (title) {
+                        title.style.opacity    = '1';
+                        title.style.transform  = 'none';
+                        title.style.animation  = 'name-glitch 7s ease-in-out infinite';
+                    }
+                }, 1350);
+
+                // =============================================
+                // ROLE TYPEWRITER
+                // =============================================
+                const roles   = ['build backends.', 'ship REST APIs.', 'write Django.', 'automate things.', 'solve problems.'];
+                let roleIdx  = 0, charIdx = 0, deleting = false;
+                const roleEl = document.getElementById('hero-role');
+
+                function typeRole() {
+                    if (!roleEl) return;
+                    const current = roles[roleIdx];
+                    if (!deleting) {
+                        roleEl.textContent = current.substring(0, charIdx + 1);
+                        charIdx++;
+                        if (charIdx === current.length) {
+                            setTimeout(() => { deleting = true; typeRole(); }, 2200);
+                            return;
+                        }
+                    } else {
+                        roleEl.textContent = current.substring(0, charIdx - 1);
+                        charIdx--;
+                        if (charIdx === 0) {
+                            deleting = false;
+                            roleIdx  = (roleIdx + 1) % roles.length;
+                        }
+                    }
+                    setTimeout(typeRole, deleting ? 45 : 95);
+                }
+
+                setTimeout(typeRole, 1800);
+
+                // =============================================
+                // TERMINAL TYPEWRITER
+                // =============================================
+                const termLines = [
+                    { type: 'cmd', text: 'whoami' },
+                    { type: 'out', text: '<span class="htw-green-t">Prashant Paneru</span> — Backend Dev 🇳🇵' },
+                    { type: 'cmd', text: 'cat stack.json' },
+                    { type: 'out', text: '<span class="htw-cyan-t">["Django","DRF","PostgreSQL","JWT"]</span>' },
+                    { type: 'cmd', text: 'status --availability' },
+                    { type: 'out', text: '<span class="htw-green-t">● Open to opportunities</span>' },
+                    { type: 'cmd', text: 'git log --oneline -1' },
+                    { type: 'out', text: '<span class="htw-yellow-t">🥈 Runner-up @ Ascol Hackathon 2024</span>' },
+                    { type: 'cmd', text: '_', blink: true },
+                ];
+
+                const htBody = document.getElementById('htw-body');
+
+                function addTermLine(idx) {
+                    if (!htBody || idx >= termLines.length) return;
+                    const line = termLines[idx];
+                    const div  = document.createElement('div');
+                    div.className = 'htw-line';
+
+                    if (line.type === 'cmd') {
+                        div.innerHTML = `<span class="htw-prompt">$</span><span class="htw-cmd">${line.text}</span>${line.blink ? '<span class="hero-cursor-inline" style="height:0.85em;"></span>' : ''}`;
+                    } else {
+                        div.innerHTML = `<span class="htw-out">${line.text}</span>`;
+                    }
+
+                    htBody.appendChild(div);
+                    const delay = line.type === 'cmd' ? 620 : 200;
+                    setTimeout(() => addTermLine(idx + 1), delay);
+                }
+
+                setTimeout(() => addTermLine(0), 1650);
+
+                // =============================================
+                // FLOATING CODE TAGS
+                // =============================================
+                const heroSection = document.getElementById('home');
+                const codeSnippets = [
+                    'import django', 'class ModelView:', '@login_required',
+                    'queryset.filter()', 'serializer.save()', 'JWT_AUTH',
+                    'def get(self, req):', 'Response(data, 200)', 'git push origin',
+                    'python manage.py', 'pip install', 'SELECT * FROM',
+                ];
+
+                for (let i = 0; i < 8; i++) {
+                    const tag = document.createElement('span');
+                    tag.className   = 'hero-float-tag';
+                    tag.textContent = codeSnippets[Math.floor(Math.random() * codeSnippets.length)];
+                    const xPos     = 3 + Math.random() * 88;
+                    const duration = 16 + Math.random() * 22;
+                    const delay    = -(Math.random() * 22);
+                    tag.style.cssText = `left:${xPos}%;bottom:-2%;animation-duration:${duration}s;animation-delay:${delay}s;color:rgba(0,255,136,0.14);`;
+                    heroSection.appendChild(tag);
+                }
+            }
         });
     </script>
 </body>
