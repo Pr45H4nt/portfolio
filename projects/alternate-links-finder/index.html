@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Alternate Links Finder | Prashant Paneru</title>
+<meta name="description" content="A three-stage Python tool that finds live replacements for dead links, ranks them with an LLM and leaves the final call to a person.">
+<meta name="theme-color" content="#0b1311">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/project.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="back" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-back"/></svg>Portfolio</a>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="https://github.com/Pr45H4nt/alternate_links_finder"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="p-hero">
+    <div class="container">
+      <p class="label">Command-line tool</p>
+      <h1 class="p-title long">Alternate Links Finder</h1>
+      <p class="p-tagline">Finds where a <span class="hl">dead link</span> went</p>
+      <p class="p-desc">Links in a collection stop working over time. Sites get reorganised, move to a new CMS or drop a domain. The page usually still exists somewhere, but nothing points to its new address. This tool narrows each dead link down to a short, ranked list that a person can check in a few seconds.</p>
+      <div class="p-actions">
+        <a class="btn btn-solid" href="https://github.com/Pr45H4nt/alternate_links_finder"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View Source</a>
+        <a class="btn" href="#run"><span>Run it on the sample</span><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+      <ul class="tags">
+        <li class="tag">Python</li>
+        <li class="tag">Wayback Machine</li>
+        <li class="tag">LLM ranking</li>
+        <li class="tag">Search API</li>
+        <li class="tag">Resumable runs</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Pipeline</p>
+        <h2 class="p-h2">Three scripts, run in order</h2>
+      </header>
+      <div class="stages">
+        <article class="stage reveal">
+          <div class="stage-top"><span class="step-num">1</span><h3>extract_dead_links.py</h3></div>
+          <p>Reads the collection and keeps the entries that are dead, meaning <code>working</code> is false or the status code isn't 200. It sends a HEAD request to each domain's root to see whether the site itself still answers, and caches that, so fifty dead pages on one host cost one request.</p>
+          <p class="stage-out"><b>writes</b>dead_links.json</p>
+        </article>
+        <article class="stage reveal">
+          <div class="stage-top"><span class="step-num">2</span><h3>find_candidates.py</h3></div>
+          <p>Searches for each dead link and ranks what comes back. It saves after every entry, so a stopped run picks up where it left off and only retries the entries that hit a search or model error.</p>
+          <p class="stage-out"><b>writes</b>candidates.json</p>
+        </article>
+        <article class="stage reveal">
+          <div class="stage-top"><span class="step-num">3</span><h3>review_candidates.py</h3></div>
+          <p>A review loop in the terminal. It shows the original link, the ranked candidates with their scores and reasons, and the raw search results below. You pick a number, paste your own URL, skip or quit, and progress saves after every decision.</p>
+          <p class="stage-out"><b>writes</b>final_replacements.json</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Stage 2</p>
+        <h2 class="p-h2">Where it looks</h2>
+        <p class="p-lead">Whether the domain still answers decides the whole search. A dead page on a live site has usually just moved. A dead page on a dead domain needs a different approach.</p>
+      </header>
+      <div class="flow reveal">
+        <div class="flow-node">
+          <span class="flow-tag">input</span>
+          <h3>A dead link</h3>
+          <p>Its URL, its stored title and the <code>domain_alive</code> flag from stage 1.</p>
+        </div>
+        <div class="flow-arrows"><div class="flow-arrow"></div><div class="flow-arrow"></div></div>
+        <div class="flow-split">
+          <div class="flow-node">
+            <span class="flow-tag">domain still answers</span>
+            <h3>Search inside the same site</h3>
+            <p>It searches <code>site:domain title</code>, which keeps results inside the organisation that published the original. If that finds nothing, it drops the site restriction and tries again.</p>
+          </div>
+          <div class="flow-node">
+            <span class="flow-tag">domain is gone</span>
+            <h3>Recover the title from an archive</h3>
+            <p>It asks the Wayback Machine for the closest snapshot, reads the <code>&lt;title&gt;</code> from the archived page, and searches on that plus keywords taken from the dead URL's path.</p>
+          </div>
+        </div>
+        <div class="flow-arrows"><div class="flow-arrow"></div><div class="flow-arrow"></div></div>
+        <div class="flow-node accent">
+          <span class="flow-tag">top 10 results</span>
+          <h3>Rank with an LLM</h3>
+          <p>The model returns its best three, each with a score from 1 to 10 and a one-line reason, plus a <code>no_match</code> flag when nothing looks convincing.</p>
+        </div>
+        <div class="flow-arrow"></div>
+        <div class="flow-node">
+          <span class="flow-tag">stage 3</span>
+          <h3>A person picks</h3>
+          <p>The candidates go to the review loop, where someone makes the final call.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Design choice</p>
+        <h2 class="p-h2">Why a person stays in the loop</h2>
+      </header>
+      <div class="prose reveal">
+        <p>A model can tell you a page is on the same topic as a dead one. It can't tell you they're the same document, because the original is gone and there's nothing left to compare against. Two yearly reports from the same organisation will score well against each other while holding completely different files.</p>
+        <p>So the tool shortlists and a person decides. Scoring works better than filtering here too: a weak candidate with a stated reason is more useful to a reviewer than one that was silently dropped. The score is a suggested reading order, not a verdict.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section" id="run">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Usage</p>
+        <h2 class="p-h2">Run it on the sample</h2>
+        <p class="p-lead"><code>sample/links.json</code> holds ten fictional entries in the expected shape, so the pipeline runs on a fresh clone. Point stage one at your own collection to do real work.</p>
+      </header>
+      <div class="code-grid">
+        <div class="code-block wide reveal">
+<pre class="code"><span class="p">$ </span>python -m venv .venv
+<span class="p">$ </span>source .venv/bin/activate
+<span class="p">$ </span>pip install -r requirements.txt
+<span class="p">$ </span>cp .env.example .env    <span class="c"># add a search API key and an LLM API key</span>
+
+<span class="p">$ </span>python extract_dead_links.py sample/links.json -o dead_links.json
+<span class="p">$ </span>python find_candidates.py -i dead_links.json -o candidates.json
+<span class="p">$ </span>python review_candidates.py -i candidates.json -o final_replacements.json</pre>
+        </div>
+      </div>
+      <p class="p-lead reveal">Two flags are worth knowing: <code>--timeout</code> on stage one for slow hosts, and <code>--concurrency</code> on stage two, which defaults to 3 and is the one to turn down when search starts returning errors.</p>
+
+      <h3 class="code-label mt reveal">Input format</h3>
+      <div class="table-wrap reveal">
+        <table class="tbl">
+          <thead><tr><th>Field</th><th>Type</th><th>Used for</th></tr></thead>
+          <tbody>
+            <tr><td><code>item_id</code></td><td>int</td><td>Identity across all three stages, and how resuming works</td></tr>
+            <tr><td><code>link</code></td><td>string</td><td>The URL to check</td></tr>
+            <tr><td><code>title</code></td><td>string</td><td>Search text, and what you read during review</td></tr>
+            <tr><td><code>status_code</code></td><td>int</td><td>Liveness. Anything other than 200 counts as dead</td></tr>
+            <tr><td><code>working</code></td><td>bool</td><td>Optional. False marks an entry dead whatever the status code says</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Limits</p>
+        <h2 class="p-h2">What it doesn't do</h2>
+      </header>
+      <ul class="notes">
+        <li class="reveal">Each dead link costs roughly one search and one model call, so a large collection needs paid tiers on both.</li>
+        <li class="reveal">Wayback recovery only reads the archived page title. A snapshot with a generic title like "Home" gives the search very little to work with.</li>
+        <li class="reveal">Nothing checks that a chosen replacement holds the same document. That judgement belongs to the reviewer, which is why stage three exists.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container reveal">
+      <h2 class="cta-title">Read the code</h2>
+      <p class="cta-text">Three scripts, a sample collection and a README that walks through each stage.</p>
+      <div class="p-actions">
+        <a class="btn btn-solid btn-lg" href="https://github.com/Pr45H4nt/alternate_links_finder"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer p-footer">
+  <div class="container">
+    <a href="/projects/aiscrapelite/">← AiScrapeLite</a>
+    <span>&middot;</span>
+    <a href="/">Portfolio</a>
+  </div>
+</footer>
+
+<script src="/assets/project.js" defer></script>
+</body>
+</html>

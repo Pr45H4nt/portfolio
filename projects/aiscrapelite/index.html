@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AiScrapeLite | Prashant Paneru</title>
+<meta name="description" content="AiScrapeLite is a small Python library that scrapes a page from a plain-English goal, using Playwright and an LLM.">
+<meta name="theme-color" content="#0b1311">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/project.css">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body>
+
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="back" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-back"/></svg>Portfolio</a>
+    <div class="nav-actions">
+      <a class="btn btn-sm" href="https://github.com/Pr45H4nt/aiscrapelite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>GitHub</a>
+    </div>
+  </div>
+</header>
+
+<main>
+
+  <section class="p-hero">
+    <div class="container">
+      <p class="label">Python library</p>
+      <h1 class="p-title">AiScrapeLite</h1>
+      <p class="p-tagline">An <span class="hl">LLM-guided</span> web scraper you can pip install</p>
+      <p class="p-desc">You give it a URL and describe the data you want in plain English. It opens the page in a real browser, lets a language model decide what to click or type, and hands back what you asked for as JSON. You don't write selectors for each site.</p>
+      <div class="p-actions">
+        <a class="btn btn-solid" href="https://github.com/Pr45H4nt/aiscrapelite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View Source</a>
+        <a class="btn" href="#usage">See how to use it<svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-arrow"/></svg></a>
+      </div>
+      <ul class="tags">
+        <li class="tag">Python</li>
+        <li class="tag">Playwright</li>
+        <li class="tag">Groq</li>
+        <li class="tag">markdownify</li>
+        <li class="tag">asyncio</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">How it works</p>
+        <h2 class="p-h2">A loop to get there, then one extraction</h2>
+        <p class="p-lead">The model never sees raw HTML while it navigates. It gets a short numbered list of what's on the page and answers with actions that point at those numbers.</p>
+      </header>
+      <ol class="steps">
+        <li class="reveal"><span class="step-num">1</span><div>
+          <h3>Open the page</h3>
+          <p>Playwright launches Chromium, goes to the URL and waits for network activity to settle.</p>
+        </div></li>
+        <li class="reveal"><span class="step-num">2</span><div>
+          <h3>List what can be used <span class="loop-tag">repeats</span></h3>
+          <p>A script inside the page collects every visible link, button, input, dropdown and text area and numbers them, so the model sees lines like <code>[4] INPUT: "Search"</code>. Hidden elements are skipped.</p>
+        </div></li>
+        <li class="reveal"><span class="step-num">3</span><div>
+          <h3>Ask the model what to do <span class="loop-tag">repeats</span></h3>
+          <p>The list and your goal go to Llama 3.3 70B on Groq. It replies with up to three actions, like filling element 4 and pressing Enter, or with an empty list when the data is already on screen.</p>
+        </div></li>
+        <li class="reveal"><span class="step-num">4</span><div>
+          <h3>Carry the actions out <span class="loop-tag">repeats</span></h3>
+          <p>Each action runs against its numbered element: click, fill, press Enter, select, scroll or wait. Steps 2 to 4 repeat until the model has nothing left to do or <code>max_steps</code> runs out.</p>
+        </div></li>
+        <li class="reveal"><span class="step-num">5</span><div>
+          <h3>Turn the page into markdown</h3>
+          <p>Scripts, styles, navigation and footers are stripped out, and what's left becomes markdown, so the model reads the content instead of the markup around it.</p>
+        </div></li>
+        <li class="reveal"><span class="step-num">6</span><div>
+          <h3>Extract and check</h3>
+          <p>The model pulls out what the goal asked for as JSON. The library strips any code fences the model wrapped around it, parses the result and confirms every field in <code>required_fields</code> is present.</p>
+        </div></li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="p-section" id="usage">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Usage</p>
+        <h2 class="p-h2">Install and run</h2>
+      </header>
+      <div class="code-grid">
+        <div class="code-block reveal">
+          <p class="code-label">Install</p>
+<pre class="code"><span class="p">$ </span>pip install git+https://github.com/Pr45H4nt/aiscrapelite.git
+<span class="p">$ </span>playwright install chromium
+
+<span class="c"># .env</span>
+GROQ_API_KEY=your_groq_api_key_here</pre>
+        </div>
+        <div class="code-block reveal">
+          <p class="code-label">From the command line</p>
+<pre class="code"><span class="p">$ </span>aiscrapelite <span class="s">"https://news.ycombinator.com"</span> \
+    <span class="s">"get the top 5 post titles"</span></pre>
+        </div>
+        <div class="code-block wide reveal">
+          <p class="code-label">From Python, with required fields</p>
+<pre class="code"><span class="k">import</span> asyncio
+<span class="k">from</span> aiscrapelite.scraper <span class="k">import</span> scrape
+
+<span class="k">async def</span> main():
+    result = <span class="k">await</span> scrape(
+        url=<span class="s">"https://github.com/trending"</span>,
+        goal=<span class="s">"get the top 3 trending repositories with name, description, and stars"</span>,
+        required_fields=[<span class="s">"name"</span>, <span class="s">"description"</span>, <span class="s">"stars"</span>]
+    )
+    print(result)
+
+asyncio.run(main())</pre>
+        </div>
+        <div class="code-block reveal">
+          <p class="code-label">Pages that need a search or a click first</p>
+<pre class="code">result = <span class="k">await</span> scrape(
+    url=<span class="s">"https://reddit.com"</span>,
+    goal=<span class="s">"search for 'python' and get the first 3 post titles"</span>,
+    max_steps=3
+)</pre>
+        </div>
+        <div class="code-block reveal">
+          <p class="code-label">What comes back</p>
+<pre class="code">{
+    <span class="s">"valid"</span>: bool,
+    <span class="s">"data"</span>: dict or list,
+    <span class="s">"errors"</span>: list
+}</pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Details</p>
+        <h2 class="p-h2">Good to know</h2>
+      </header>
+      <ul class="notes">
+        <li class="reveal">The browser window stays visible while it runs, so you can watch each step happen.</li>
+        <li class="reveal">If an element disappears between planning and acting, that action is skipped and the rest still run.</li>
+        <li class="reveal">Planning calls use a low temperature (0.1), which keeps the chosen actions consistent from run to run.</li>
+        <li class="reveal">Extraction sends the first 6,000 characters of the page's markdown, since the content that matters is usually near the top.</li>
+        <li class="reveal">When the model's reply isn't valid JSON, <code>valid</code> is false and <code>data</code> holds the raw text so you can see what went wrong.</li>
+      </ul>
+    </div>
+  </section>
+
+  <section class="cta">
+    <div class="container reveal">
+      <h2 class="cta-title">Read the code</h2>
+      <p class="cta-text">Six small modules, one for each part: the page snapshot, running actions, the LLM calls, markdown conversion, extraction and the main loop.</p>
+      <div class="p-actions">
+        <a class="btn btn-solid btn-lg" href="https://github.com/Pr45H4nt/aiscrapelite"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View on GitHub</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer p-footer">
+  <div class="container">
+    <a href="/">← Portfolio</a>
+    <span>&middot;</span>
+    <a href="/projects/alternate-links-finder/">Alternate Links Finder →</a>
+  </div>
+</footer>
+
+<script src="/assets/project.js" defer></script>
+</body>
+</html>

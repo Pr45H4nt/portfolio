@@ -1,692 +1,217 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>SaySomething — Prashant Paneru</title>
-    <meta name="description" content="SaySomething — A full-featured Django social media platform for opinions and ideas.">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap">
-    <link rel="icon" href="/img/icon.ico" type="image/x-icon">
-    <style>
-        :root {
-            --primary: #00ff88;
-            --secondary: #ff6b6b;
-            --tertiary: #00ccff;
-            --dark: #0a192f;
-            --darker: #060f1e;
-            --card: rgba(17, 34, 64, 0.9);
-            --light: #ccd6f6;
-            --lighter: #e6f1ff;
-            --gray: #8892b0;
-            --transition: all 0.3s cubic-bezier(0.645, 0.045, 0.355, 1);
-            --glow: 0 0 20px rgba(0, 255, 136, 0.3);
-        }
-
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        html { scroll-behavior: smooth; }
-
-        body {
-            background: var(--dark);
-            color: var(--light);
-            font-family: 'Inter', sans-serif;
-            line-height: 1.6;
-            overflow-x: hidden;
-        }
-
-        body::-webkit-scrollbar { width: 5px; }
-        body::-webkit-scrollbar-track { background: var(--darker); }
-        body::-webkit-scrollbar-thumb { background: var(--primary); border-radius: 3px; }
-
-        #particles-canvas {
-            position: fixed; top: 0; left: 0;
-            width: 100%; height: 100%;
-            z-index: -1; opacity: 0.35;
-        }
-
-        /* ===== NAV ===== */
-        .float-nav {
-            position: fixed; top: 0; left: 0; right: 0; z-index: 100;
-            display: flex; align-items: center; justify-content: space-between;
-            padding: 1.1rem 3rem;
-            background: rgba(6,15,30,0.88);
-            backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid rgba(0,255,136,0.08);
-        }
-
-        .back-link {
-            display: flex; align-items: center; gap: 0.6rem;
-            color: var(--primary); text-decoration: none;
-            font-family: 'Fira Code', monospace; font-size: 0.9rem;
-            transition: var(--transition);
-        }
-        .back-link:hover { gap: 1rem; text-shadow: var(--glow); }
-
-        .nav-project-name {
-            font-family: 'Fira Code', monospace; color: var(--lighter);
-            font-weight: 600; font-size: 1rem; letter-spacing: 1px;
-        }
-
-        .nav-actions { display: flex; gap: 0.8rem; }
-        .nav-btn {
-            display: inline-flex; align-items: center; gap: 0.4rem;
-            padding: 0.4rem 1rem;
-            border: 1px solid rgba(0,255,136,0.35); border-radius: 6px;
-            color: var(--primary); text-decoration: none;
-            font-size: 0.82rem; font-family: 'Fira Code', monospace;
-            transition: var(--transition);
-        }
-        .nav-btn:hover { background: rgba(0,255,136,0.1); border-color: var(--primary); box-shadow: var(--glow); }
-
-        /* ===== HERO ===== */
-        .hero {
-            min-height: 100vh;
-            display: flex; flex-direction: column;
-            justify-content: center; align-items: center;
-            text-align: center;
-            padding: 130px 5% 80px;
-            position: relative;
-        }
-
-        .hero::before {
-            content: ''; position: absolute; inset: 0;
-            background:
-                radial-gradient(ellipse at 20% 30%, rgba(0, 255, 136, 0.06) 0%, transparent 55%),
-                radial-gradient(ellipse at 80% 70%, rgba(255, 107, 107, 0.06) 0%, transparent 55%),
-                radial-gradient(ellipse at 50% 50%, rgba(0, 204, 255, 0.04) 0%, transparent 60%);
-            pointer-events: none;
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.4rem 1.4rem;
-            border: 1px solid var(--primary); border-radius: 30px;
-            color: var(--primary); font-family: 'Fira Code', monospace;
-            font-size: 0.82rem; margin-bottom: 2rem;
-            letter-spacing: 2px; text-transform: uppercase;
-            animation: badge-pulse 2.5s ease infinite;
-        }
-
-        @keyframes badge-pulse {
-            0%, 100% { box-shadow: 0 0 5px rgba(0,255,136,0.2); }
-            50% { box-shadow: 0 0 25px rgba(0,255,136,0.5), 0 0 50px rgba(0,255,136,0.15); }
-        }
-
-        .hero-title {
-            font-size: clamp(3rem, 10vw, 8rem);
-            font-weight: 800;
-            background: linear-gradient(135deg, #00ff88 0%, #ff6b6b 40%, #00ccff 80%, #00ff88 100%);
-            background-size: 300% auto;
-            -webkit-background-clip: text; -webkit-text-fill-color: transparent;
-            background-clip: text;
-            margin-bottom: 1.5rem;
-            letter-spacing: -3px; line-height: 1;
-            animation: gradient-shift 6s linear infinite;
-        }
-
-        @keyframes gradient-shift {
-            0% { background-position: 0% center; }
-            100% { background-position: 300% center; }
-        }
-
-        .hero-tagline {
-            font-size: clamp(1rem, 2.5vw, 1.4rem);
-            color: var(--gray); margin-bottom: 2rem;
-            font-family: 'Fira Code', monospace;
-        }
-        .hero-tagline .hl { color: var(--primary); }
-
-        .hero-description {
-            max-width: 700px; font-size: 1.1rem;
-            color: var(--gray); margin-bottom: 3rem; line-height: 1.8;
-        }
-
-        .hero-cta { display: flex; gap: 1.2rem; flex-wrap: wrap; justify-content: center; margin-bottom: 3rem; }
-
-        .btn-solid {
-            display: inline-flex; align-items: center; gap: 0.7rem;
-            padding: 0.95rem 2rem;
-            background: var(--primary); color: var(--darker);
-            border: 2px solid var(--primary); border-radius: 8px;
-            font-weight: 700; font-size: 0.95rem; text-decoration: none;
-            transition: var(--transition);
-        }
-        .btn-solid:hover { transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,255,136,0.4); }
-
-        .btn-ghost {
-            display: inline-flex; align-items: center; gap: 0.7rem;
-            padding: 0.95rem 2rem;
-            background: transparent; color: var(--primary);
-            border: 2px solid var(--primary); border-radius: 8px;
-            font-weight: 700; font-size: 0.95rem; text-decoration: none;
-            transition: var(--transition);
-        }
-        .btn-ghost:hover { background: rgba(0,255,136,0.1); transform: translateY(-4px); box-shadow: 0 15px 35px rgba(0,255,136,0.2); }
-
-        .hero-pills { display: flex; gap: 0.7rem; flex-wrap: wrap; justify-content: center; }
-        .pill {
-            padding: 0.35rem 1rem;
-            background: rgba(0,255,136,0.07);
-            border: 1px solid rgba(0,255,136,0.2);
-            border-radius: 30px; color: var(--primary);
-            font-family: 'Fira Code', monospace; font-size: 0.82rem;
-        }
-
-        /* ===== SECTIONS ===== */
-        .section { padding: 90px 5%; }
-        .section-alt { background: rgba(6,15,30,0.55); }
-
-        .section-header { text-align: center; margin-bottom: 3.5rem; }
-        .section-label {
-            color: var(--primary); font-family: 'Fira Code', monospace;
-            font-size: 0.82rem; letter-spacing: 3px;
-            text-transform: uppercase; margin-bottom: 0.6rem;
-        }
-        .section-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--lighter); letter-spacing: -1px; }
-
-        /* ===== GALLERY ===== */
-        .gallery-wrapper { max-width: 1100px; margin: 0 auto; }
-
-        .gallery-main {
-            position: relative; border-radius: 14px; overflow: hidden;
-            margin-bottom: 1.2rem;
-            border: 1px solid rgba(0,255,136,0.12);
-            box-shadow: 0 25px 70px rgba(0,0,0,0.5);
-            cursor: zoom-in; background: var(--darker);
-        }
-
-        .gallery-main img {
-            width: 100%; height: 520px; object-fit: cover;
-            display: block; transition: opacity 0.22s ease, transform 0.5s ease;
-        }
-        .gallery-main:hover img { transform: scale(1.015); }
-
-        .gallery-overlay {
-            position: absolute; inset: 0;
-            background: linear-gradient(to bottom, transparent 55%, rgba(6,15,30,0.75) 100%);
-            pointer-events: none;
-        }
-
-        .gallery-img-label {
-            position: absolute; bottom: 1rem; left: 1.5rem;
-            color: var(--light); font-family: 'Fira Code', monospace;
-            font-size: 0.85rem; background: rgba(6,15,30,0.75);
-            padding: 0.3rem 0.9rem; border-radius: 20px;
-            border: 1px solid rgba(0,255,136,0.2);
-        }
-
-        .gallery-counter {
-            position: absolute; bottom: 1rem; right: 1.5rem;
-            color: var(--light); font-family: 'Fira Code', monospace;
-            font-size: 0.82rem; background: rgba(6,15,30,0.75);
-            padding: 0.3rem 0.9rem; border-radius: 20px;
-            border: 1px solid rgba(0,255,136,0.2);
-        }
-
-        .gallery-nav {
-            position: absolute; top: 50%; transform: translateY(-50%);
-            background: rgba(0,255,136,0.12); border: 1px solid rgba(0,255,136,0.3);
-            color: var(--primary); width: 48px; height: 48px;
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            cursor: pointer; transition: var(--transition); font-size: 1.1rem;
-            backdrop-filter: blur(10px); z-index: 5;
-        }
-        .gallery-nav:hover { background: rgba(0,255,136,0.25); box-shadow: var(--glow); }
-        .gallery-nav-prev { left: 1rem; }
-        .gallery-nav-next { right: 1rem; }
-
-        .gallery-thumbs {
-            display: flex; gap: 0.7rem; overflow-x: auto;
-            padding-bottom: 4px; scrollbar-width: thin;
-            scrollbar-color: var(--primary) transparent;
-        }
-
-        .thumb {
-            flex-shrink: 0; width: 110px; height: 72px;
-            border-radius: 8px; overflow: hidden; cursor: pointer;
-            border: 2px solid transparent; transition: var(--transition); opacity: 0.45;
-        }
-        .thumb img { width: 100%; height: 100%; object-fit: cover; }
-        .thumb:hover { opacity: 0.75; }
-        .thumb.active { border-color: var(--primary); opacity: 1; box-shadow: 0 0 12px rgba(0,255,136,0.35); }
-
-        /* ===== FEATURES ===== */
-        .features-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-            gap: 1.4rem; max-width: 1100px; margin: 0 auto;
-        }
-
-        .feature-card {
-            background: var(--card);
-            border: 1px solid rgba(255,255,255,0.04);
-            border-radius: 14px; padding: 2rem;
-            transition: var(--transition); position: relative; overflow: hidden;
-        }
-        .feature-card::after {
-            content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
-            background: linear-gradient(90deg, var(--primary), var(--secondary));
-            transform: scaleX(0); transform-origin: left; transition: transform 0.4s ease;
-        }
-        .feature-card:hover::after { transform: scaleX(1); }
-        .feature-card:hover {
-            border-color: rgba(0,255,136,0.18);
-            transform: translateY(-5px);
-            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
-        }
-
-        .feature-icon { font-size: 2.2rem; margin-bottom: 1rem; display: block; }
-        .feature-title { font-size: 1.05rem; font-weight: 600; color: var(--lighter); margin-bottom: 0.6rem; }
-        .feature-desc { color: var(--gray); font-size: 0.9rem; line-height: 1.65; }
-
-        /* ===== REACTION BAR DEMO ===== */
-        .reaction-demo {
-            max-width: 700px; margin: 0 auto;
-            background: var(--card);
-            border: 1px solid rgba(0,255,136,0.12);
-            border-radius: 14px; padding: 2rem;
-            text-align: center;
-        }
-
-        .reaction-demo p {
-            color: var(--gray); margin-bottom: 1.5rem; font-size: 0.95rem;
-        }
-
-        .reactions {
-            display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap;
-        }
-
-        .reaction-btn {
-            display: inline-flex; align-items: center; gap: 0.5rem;
-            padding: 0.6rem 1.4rem;
-            border-radius: 50px; cursor: pointer;
-            font-size: 0.9rem; font-weight: 600;
-            transition: var(--transition); border: 1px solid transparent;
-            background: transparent; color: var(--gray);
-        }
-        .reaction-btn.like { border-color: rgba(0,255,136,0.3); color: var(--primary); }
-        .reaction-btn.like:hover, .reaction-btn.like.active { background: rgba(0,255,136,0.1); box-shadow: 0 0 15px rgba(0,255,136,0.3); transform: scale(1.08); }
-        .reaction-btn.dislike { border-color: rgba(255,107,107,0.3); color: #ff6b6b; }
-        .reaction-btn.dislike:hover { background: rgba(255,107,107,0.1); transform: scale(1.08); }
-
-        /* ===== TECH ===== */
-        .tech-flex { display: flex; flex-wrap: wrap; gap: 1rem; justify-content: center; max-width: 900px; margin: 0 auto; }
-        .tech-badge {
-            display: inline-flex; align-items: center; gap: 0.6rem;
-            padding: 0.75rem 1.4rem;
-            background: var(--card); border: 1px solid rgba(0,255,136,0.12);
-            border-radius: 50px; color: var(--light);
-            font-family: 'Fira Code', monospace; font-size: 0.88rem;
-            transition: var(--transition);
-        }
-        .tech-badge:hover { border-color: var(--primary); color: var(--primary); box-shadow: var(--glow); transform: translateY(-3px); }
-        .tech-badge i { color: var(--primary); font-size: 1rem; }
-
-        /* ===== CTA ===== */
-        .cta-section { padding: 110px 5%; text-align: center; position: relative; }
-        .cta-section::before {
-            content: ''; position: absolute; top: 0; left: 50%; transform: translateX(-50%);
-            width: 250px; height: 1px;
-            background: linear-gradient(90deg, transparent, var(--primary), transparent);
-        }
-        .cta-title { font-size: clamp(1.8rem, 4vw, 2.8rem); color: var(--lighter); margin-bottom: 1.2rem; letter-spacing: -1px; }
-        .cta-text { color: var(--gray); max-width: 520px; margin: 0 auto 3rem; font-size: 1.05rem; }
-        .cta-btns { display: flex; gap: 1.2rem; justify-content: center; flex-wrap: wrap; }
-
-        /* ===== FOOTER ===== */
-        .project-footer {
-            padding: 2rem 5%; text-align: center;
-            border-top: 1px solid rgba(255,255,255,0.04);
-            color: var(--gray); font-size: 0.88rem;
-        }
-        .project-footer a { color: var(--primary); text-decoration: none; }
-        .project-footer a:hover { text-decoration: underline; }
-
-        /* ===== LIGHTBOX ===== */
-        .lightbox { display: none; position: fixed; inset: 0; z-index: 9999; background: rgba(6,15,30,0.97); align-items: center; justify-content: center; }
-        .lightbox.open { display: flex; }
-        .lb-img { max-width: 90vw; max-height: 88vh; border-radius: 10px; box-shadow: 0 0 80px rgba(0,255,136,0.15); animation: lb-zoom 0.3s ease; }
-        @keyframes lb-zoom { from { transform: scale(0.88); opacity: 0; } to { transform: scale(1); opacity: 1; } }
-        .lb-close {
-            position: fixed; top: 1.5rem; right: 1.5rem;
-            width: 46px; height: 46px;
-            background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.3);
-            border-radius: 50%; display: flex; align-items: center; justify-content: center;
-            color: var(--primary); font-size: 1.4rem; cursor: pointer; transition: var(--transition);
-        }
-        .lb-close:hover { background: rgba(0,255,136,0.2); transform: rotate(90deg); }
-        .lb-nav {
-            position: fixed; top: 50%; transform: translateY(-50%);
-            background: rgba(0,255,136,0.08); border: 1px solid rgba(0,255,136,0.3);
-            border-radius: 50%; width: 46px; height: 46px;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--primary); font-size: 1.2rem; cursor: pointer; transition: var(--transition);
-        }
-        .lb-nav:hover { background: rgba(0,255,136,0.2); }
-        .lb-prev { left: 1.5rem; }
-        .lb-next { right: 1.5rem; }
-
-        /* ===== REVEAL ===== */
-        .reveal { opacity: 0; transform: translateY(28px); transition: opacity 0.65s ease, transform 0.65s ease; }
-        .reveal.visible { opacity: 1; transform: translateY(0); }
-
-        @media (max-width: 768px) {
-            .float-nav { padding: 1rem 1.5rem; }
-            .nav-project-name { display: none; }
-            .gallery-main img { height: 240px; }
-            .thumb { width: 80px; height: 54px; }
-            .features-grid { grid-template-columns: 1fr; }
-        }
-        @media (max-width: 480px) {
-            .hero-cta { flex-direction: column; align-items: center; }
-            .nav-actions { display: none; }
-            .cta-btns { flex-direction: column; align-items: center; }
-        }
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SaySomething — Prashant Paneru</title>
+<meta name="description" content="SaySomething — A full-featured Django social media platform for opinions and ideas.">
+<meta name="theme-color" content="#0b1311">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="/assets/base.css">
+<link rel="stylesheet" href="/assets/project.css">
+<script>document.documentElement.classList.add("js");</script>
 </head>
 <body>
 
-<canvas id="particles-canvas"></canvas>
-
-<nav class="float-nav">
-    <a href="/" class="back-link">
-        <i class="fas fa-arrow-left"></i> <span>Portfolio</span>
-    </a>
-    <span class="nav-project-name">⟨ SaySomething /⟩</span>
+<header class="site-nav">
+  <div class="container nav-inner">
+    <a class="back" href="/"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-back"/></svg>Portfolio</a>
     <div class="nav-actions">
-        <a href="https://github.com/Pr45H4nt/socialmediaweb" class="nav-btn" target="_blank">
-            <i class="fab fa-github"></i> GitHub
-        </a>
+      <a class="btn btn-sm" href="https://github.com/Pr45H4nt/socialmediaweb"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>GitHub</a>
     </div>
-</nav>
+  </div>
+</header>
 
-<!-- Hero -->
-<section class="hero">
-    <div class="hero-badge">💬 Featured Project</div>
-    <h1 class="hero-title">SaySomething</h1>
-    <p class="hero-tagline"><span class="hl">Opinion-Based</span> Social Media Platform</p>
-    <p class="hero-description">
-        A full-featured Django social media application where users can freely share opinions,
-        thoughts, and ideas. Features complete CRUD posts, interactive commenting,
-        like/dislike reactions, and a secure authentication system — built end-to-end
-        as a showcase of Django's MVT architecture.
-    </p>
-    <div class="hero-cta">
-        <a href="https://github.com/Pr45H4nt/socialmediaweb" class="btn-ghost" target="_blank">
-            <i class="fab fa-github"></i> View Source
-        </a>
-    </div>
-    <div class="hero-pills">
-        <span class="pill">Django</span>
-        <span class="pill">Python</span>
-        <span class="pill">SQLite</span>
-        <span class="pill">JavaScript</span>
-        <span class="pill">HTML/CSS</span>
-        <span class="pill">MVT Architecture</span>
-    </div>
-</section>
+<main>
 
-<!-- Gallery -->
-<section class="section section-alt">
-    <div class="section-header">
-        <p class="section-label reveal">Screenshots</p>
-        <h2 class="section-title reveal">See It In Action</h2>
+  <section class="p-hero">
+    <div class="container">
+      <p class="label">Featured Project</p>
+      <h1 class="p-title">SaySomething</h1>
+      <p class="p-tagline"><span class="hl">Opinion-Based</span> Social Media Platform</p>
+      <p class="p-desc">A full-featured Django social media application where users can freely share opinions, thoughts, and ideas. Features complete CRUD posts, interactive commenting, like/dislike reactions, and a secure authentication system — built end-to-end as a showcase of Django's MVT architecture.</p>
+      <div class="p-actions">
+        <a class="btn btn-solid" href="https://github.com/Pr45H4nt/socialmediaweb"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View Source</a>
+      </div>
+      <ul class="tags">
+        <li class="tag">Django</li>
+        <li class="tag">Python</li>
+        <li class="tag">SQLite</li>
+        <li class="tag">JavaScript</li>
+        <li class="tag">HTML/CSS</li>
+        <li class="tag">MVT Architecture</li>
+      </ul>
     </div>
-    <div class="gallery-wrapper">
-        <div class="gallery-main" id="gallery-main">
-            <img id="main-img" src="/img/SaySomething/feed.png" alt="Feed">
-            <div class="gallery-overlay"></div>
-            <div class="gallery-img-label" id="img-label">Feed</div>
-            <div class="gallery-counter"><span id="cur">1</span> / <span id="tot">5</span></div>
-            <button class="gallery-nav gallery-nav-prev" id="prev-btn"><i class="fas fa-chevron-left"></i></button>
-            <button class="gallery-nav gallery-nav-next" id="next-btn"><i class="fas fa-chevron-right"></i></button>
+  </section>
+
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Screenshots</p>
+        <h2 class="p-h2">See It In Action</h2>
+      </header>
+      <div class="gallery reveal">
+        <button class="gallery-main" type="button" id="gallery-main" aria-label="Open screenshot full size">
+          <img id="main-img" src="/img/SaySomething/feed.png" alt="Feed">
+        </button>
+        <div class="g-bar">
+          <span class="g-label" id="img-label">Feed</span>
+          <div class="g-controls">
+            <span id="img-count">1 / 5</span>
+            <button class="g-btn" type="button" id="prev-btn" aria-label="Previous screenshot"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg></button>
+            <button class="g-btn" type="button" id="next-btn" aria-label="Next screenshot"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-right"/></svg></button>
+          </div>
         </div>
-        <div class="gallery-thumbs" id="thumbs"></div>
+      </div>
+      <div class="thumbs" id="thumbs"></div>
     </div>
-</section>
+  </section>
 
-<!-- Interactive Reaction Demo -->
-<section class="section">
-    <div class="section-header">
-        <p class="section-label reveal">Interactive</p>
-        <h2 class="section-title reveal">React Like The Platform</h2>
-    </div>
-    <div class="reaction-demo reveal">
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Interactive</p>
+        <h2 class="p-h2">React Like The Platform</h2>
+      </header>
+      <div class="reaction-demo reveal">
         <p>SaySomething features a like/dislike system. Try it:</p>
         <div class="reactions">
-            <button class="reaction-btn like" id="like-btn">
-                <i class="fas fa-thumbs-up"></i>
-                <span id="like-count">24</span> Likes
-            </button>
-            <button class="reaction-btn dislike" id="dislike-btn">
-                <i class="fas fa-thumbs-down"></i>
-                <span id="dislike-count">3</span> Dislikes
-            </button>
+          <button class="reaction like" type="button" id="like-btn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-thumb-up"/></svg><span id="like-count">24</span> Likes</button>
+          <button class="reaction dislike" type="button" id="dislike-btn"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-thumb-down"/></svg><span id="dislike-count">3</span> Dislikes</button>
         </div>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- Features -->
-<section class="section section-alt">
-    <div class="section-header">
-        <p class="section-label reveal">Capabilities</p>
-        <h2 class="section-title reveal">Key Features</h2>
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Capabilities</p>
+        <h2 class="p-h2">Key Features</h2>
+      </header>
+      <div class="f-grid">
+        <div class="f-card reveal">
+          <h3>Secure User Authentication</h3>
+          <p>Full register, login, and logout flow using Django's built-in authentication system. Only authorized users can create or modify content — no unauthorized mutations possible.</p>
+        </div>
+        <div class="f-card reveal">
+          <h3>Complete CRUD on Posts</h3>
+          <p>Users create, read, update, and delete their own posts with an intuitive interface. Ownership is enforced at the view level — you can only edit what you own.</p>
+        </div>
+        <div class="f-card reveal">
+          <h3>Interactive Comment System</h3>
+          <p>Dynamic discussion threads on every post. The commenting system enables community engagement and meaningful exchanges across diverse topics.</p>
+        </div>
+        <div class="f-card reveal">
+          <h3>Like / Dislike Reactions</h3>
+          <p>Users react to posts with likes and dislikes to encourage interaction and community feedback. Reaction counts are displayed in real-time on the feed.</p>
+        </div>
+        <div class="f-card reveal">
+          <h3>Opinion-Focused Feed</h3>
+          <p>A clean, scrollable feed designed for posting thoughts and ideas on any topic. The platform is built for meaningful opinion exchanges, not just sharing links.</p>
+        </div>
+        <div class="f-card reveal">
+          <h3>Standard Django MVT Architecture</h3>
+          <p>Organized templates, views, and models following Django best practices. Clean separation of concerns with responsive layouts via raw HTML/CSS and vanilla JavaScript.</p>
+        </div>
+      </div>
     </div>
-    <div class="features-grid">
-        <div class="feature-card reveal">
-            <span class="feature-icon">🔐</span>
-            <h3 class="feature-title">Secure User Authentication</h3>
-            <p class="feature-desc">Full register, login, and logout flow using Django's built-in authentication system. Only authorized users can create or modify content — no unauthorized mutations possible.</p>
-        </div>
-        <div class="feature-card reveal">
-            <span class="feature-icon">✍️</span>
-            <h3 class="feature-title">Complete CRUD on Posts</h3>
-            <p class="feature-desc">Users create, read, update, and delete their own posts with an intuitive interface. Ownership is enforced at the view level — you can only edit what you own.</p>
-        </div>
-        <div class="feature-card reveal">
-            <span class="feature-icon">💬</span>
-            <h3 class="feature-title">Interactive Comment System</h3>
-            <p class="feature-desc">Dynamic discussion threads on every post. The commenting system enables community engagement and meaningful exchanges across diverse topics.</p>
-        </div>
-        <div class="feature-card reveal">
-            <span class="feature-icon">👍</span>
-            <h3 class="feature-title">Like / Dislike Reactions</h3>
-            <p class="feature-desc">Users react to posts with likes and dislikes to encourage interaction and community feedback. Reaction counts are displayed in real-time on the feed.</p>
-        </div>
-        <div class="feature-card reveal">
-            <span class="feature-icon">📰</span>
-            <h3 class="feature-title">Opinion-Focused Feed</h3>
-            <p class="feature-desc">A clean, scrollable feed designed for posting thoughts and ideas on any topic. The platform is built for meaningful opinion exchanges, not just sharing links.</p>
-        </div>
-        <div class="feature-card reveal">
-            <span class="feature-icon">🏛️</span>
-            <h3 class="feature-title">Standard Django MVT Architecture</h3>
-            <p class="feature-desc">Organized templates, views, and models following Django best practices. Clean separation of concerns with responsive layouts via raw HTML/CSS and vanilla JavaScript.</p>
-        </div>
-    </div>
-</section>
+  </section>
 
-<!-- Tech Stack -->
-<section class="section">
-    <div class="section-header">
-        <p class="section-label reveal">Under The Hood</p>
-        <h2 class="section-title reveal">Tech Stack</h2>
+  <section class="p-section">
+    <div class="container">
+      <header class="p-head reveal">
+        <p class="label">Under The Hood</p>
+        <h2 class="p-h2">Tech Stack</h2>
+      </header>
+      <ul class="chips reveal">
+        <li>Django (Python)</li>
+        <li>SQLite</li>
+        <li>HTML5</li>
+        <li>CSS3</li>
+        <li>JavaScript</li>
+        <li>Django Auth</li>
+        <li>Django ORM</li>
+        <li>MVT Pattern</li>
+      </ul>
     </div>
-    <div class="tech-flex">
-        <div class="tech-badge reveal"><i class="fab fa-python"></i> Django (Python)</div>
-        <div class="tech-badge reveal"><i class="fas fa-database"></i> SQLite</div>
-        <div class="tech-badge reveal"><i class="fab fa-html5"></i> HTML5</div>
-        <div class="tech-badge reveal"><i class="fab fa-css3-alt"></i> CSS3</div>
-        <div class="tech-badge reveal"><i class="fab fa-js"></i> JavaScript</div>
-        <div class="tech-badge reveal"><i class="fas fa-user-lock"></i> Django Auth</div>
-        <div class="tech-badge reveal"><i class="fas fa-sitemap"></i> Django ORM</div>
-        <div class="tech-badge reveal"><i class="fas fa-drafting-compass"></i> MVT Pattern</div>
-    </div>
-</section>
+  </section>
 
-<!-- CTA -->
-<section class="cta-section section-alt">
-    <h2 class="cta-title reveal">Explore the Source</h2>
-    <p class="cta-text reveal">A clean end-to-end Django project showcasing authentication, CRUD, real-time reactions, and commenting — all built without shortcuts.</p>
-    <div class="cta-btns">
-        <a href="https://github.com/Pr45H4nt/socialmediaweb" class="btn-ghost" target="_blank">
-            <i class="fab fa-github"></i> View on GitHub
-        </a>
+  <section class="cta">
+    <div class="container reveal">
+      <h2 class="cta-title">Explore the Source</h2>
+      <p class="cta-text">A clean end-to-end Django project showcasing authentication, CRUD, real-time reactions, and commenting — all built without shortcuts.</p>
+      <div class="p-actions">
+        <a class="btn btn-lg" href="https://github.com/Pr45H4nt/socialmediaweb"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-github"/></svg>View on GitHub</a>
+      </div>
     </div>
-</section>
+  </section>
 
-<!-- Footer -->
-<footer class="project-footer">
-    <p>
-        <a href="/projects/autocv/">← AutoCV</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/">Portfolio</a>
-        &nbsp;&middot;&nbsp;
-        <a href="/projects/ctrld/">CtrlD →</a>
-    </p>
+</main>
+
+<footer class="site-footer p-footer">
+  <div class="container">
+    <a href="/projects/autocv/">← AutoCV</a>
+    <span>&middot;</span>
+    <a href="/">Portfolio</a>
+    <span>&middot;</span>
+    <a href="/projects/ctrld/">CtrlD →</a>
+  </div>
 </footer>
 
-<!-- Lightbox -->
-<div class="lightbox" id="lightbox">
-    <img class="lb-img" id="lb-img" src="" alt="">
-    <button class="lb-close" id="lb-close">✕</button>
-    <button class="lb-nav lb-prev" id="lb-prev"><i class="fas fa-chevron-left"></i></button>
-    <button class="lb-nav lb-next" id="lb-next"><i class="fas fa-chevron-right"></i></button>
+<div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Screenshot">
+  <img id="lb-img" alt="">
+  <button class="lb-btn lb-close" type="button" id="lb-close" aria-label="Close"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-close"/></svg></button>
+  <button class="lb-btn lb-prev" type="button" id="lb-prev" aria-label="Previous"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-left"/></svg></button>
+  <button class="lb-btn lb-next" type="button" id="lb-next" aria-label="Next"><svg class="icon" aria-hidden="true"><use href="/assets/icons.svg#i-right"/></svg></button>
 </div>
 
 <script>
-// ===== PARTICLES =====
-const canvas = document.getElementById('particles-canvas');
-const ctx = canvas.getContext('2d');
-let W, H, particles = [];
+  window.PROJECT_GALLERY = [
+    { src: "/img/SaySomething/feed.png", label: "Feed" },
+    { src: "/img/SaySomething/create%20post.png", label: "Create Post" },
+    { src: "/img/SaySomething/post_view.png", label: "Post View" },
+    { src: "/img/SaySomething/my%20posts.png", label: "My Posts" },
+    { src: "/img/SaySomething/login%20page.png", label: "Login Page" }
+  ];
+</script>
+<script src="/assets/project.js" defer></script>
+<script>
+(function () {
+  var likes = 24, dislikes = 3, liked = false;
+  var likeBtn = document.getElementById("like-btn");
+  var dislikeBtn = document.getElementById("dislike-btn");
+  var likeCount = document.getElementById("like-count");
+  var dislikeCount = document.getElementById("dislike-count");
 
-function resize() { W = canvas.width = window.innerWidth; H = canvas.height = window.innerHeight; }
-resize();
-window.addEventListener('resize', resize);
+  function pop(btn) {
+    btn.style.transform = "scale(1.1)";
+    setTimeout(function () { btn.style.transform = ""; }, 200);
+  }
 
-class P {
-    constructor() { this.reset(); }
-    reset() {
-        this.x = Math.random()*W; this.y = Math.random()*H;
-        this.vx = (Math.random()-0.5)*0.4; this.vy = (Math.random()-0.5)*0.4;
-        this.r = Math.random()*1.8+0.4; this.a = Math.random()*0.5+0.1;
-    }
-    update() { this.x+=this.vx; this.y+=this.vy; if(this.x<0||this.x>W||this.y<0||this.y>H) this.reset(); }
-    draw() {
-        ctx.beginPath(); ctx.arc(this.x,this.y,this.r,0,Math.PI*2);
-        ctx.fillStyle=`rgba(0,255,136,${this.a})`; ctx.fill();
-    }
-}
+  likeBtn.addEventListener("click", function () {
+    liked = !liked;
+    likes += liked ? 1 : -1;
+    likeCount.textContent = likes;
+    likeBtn.classList.toggle("active", liked);
+    if (liked) pop(likeBtn);
+  });
 
-for(let i=0;i<60;i++) particles.push(new P());
-
-(function loop() {
-    ctx.clearRect(0,0,W,H);
-    particles.forEach(p=>{p.update();p.draw();});
-    for(let i=0;i<particles.length;i++) for(let j=i+1;j<particles.length;j++) {
-        const dx=particles[i].x-particles[j].x, dy=particles[i].y-particles[j].y;
-        const d=Math.sqrt(dx*dx+dy*dy);
-        if(d<130){ ctx.beginPath(); ctx.moveTo(particles[i].x,particles[i].y); ctx.lineTo(particles[j].x,particles[j].y);
-            ctx.strokeStyle=`rgba(0,255,136,${0.07*(1-d/130)})`; ctx.lineWidth=0.5; ctx.stroke(); }
-    }
-    requestAnimationFrame(loop);
-})();
-
-// ===== GALLERY =====
-const images = [
-    { src: '/img/SaySomething/feed.png',          label: 'Feed' },
-    { src: '/img/SaySomething/create%20post.png', label: 'Create Post' },
-    { src: '/img/SaySomething/post_view.png',     label: 'Post View' },
-    { src: '/img/SaySomething/my%20posts.png',    label: 'My Posts' },
-    { src: '/img/SaySomething/login%20page.png',  label: 'Login Page' },
-];
-
-let cur = 0;
-const mainImg = document.getElementById('main-img');
-const imgLabel = document.getElementById('img-label');
-const curEl = document.getElementById('cur');
-const totEl = document.getElementById('tot');
-const thumbsEl = document.getElementById('thumbs');
-
-totEl.textContent = images.length;
-
-images.forEach((img, i) => {
-    const d = document.createElement('div');
-    d.className = 'thumb' + (i===0?' active':'');
-    d.innerHTML = `<img src="${img.src}" alt="${img.label}" loading="lazy">`;
-    d.addEventListener('click', () => setImg(i));
-    thumbsEl.appendChild(d);
-});
-
-mainImg.style.transition = 'opacity 0.22s ease';
-
-function setImg(i) {
-    cur = i; mainImg.style.opacity = '0';
-    setTimeout(() => { mainImg.src=images[i].src; mainImg.alt=images[i].label; imgLabel.textContent=images[i].label; mainImg.style.opacity='1'; }, 220);
-    curEl.textContent = i+1;
-    document.querySelectorAll('.thumb').forEach((t,ti) => t.classList.toggle('active', ti===i));
-}
-
-document.getElementById('prev-btn').onclick = () => setImg((cur-1+images.length)%images.length);
-document.getElementById('next-btn').onclick = () => setImg((cur+1)%images.length);
-
-let touchStartX = 0;
-const galMain = document.getElementById('gallery-main');
-galMain.addEventListener('touchstart', e=>{touchStartX=e.changedTouches[0].clientX;},{passive:true});
-galMain.addEventListener('touchend', e=>{const diff=touchStartX-e.changedTouches[0].clientX; if(Math.abs(diff)>40) setImg(diff>0?(cur+1)%images.length:(cur-1+images.length)%images.length);});
-
-// ===== LIGHTBOX =====
-const lb = document.getElementById('lightbox');
-const lbImg = document.getElementById('lb-img');
-
-galMain.addEventListener('click', e => {
-    if (!e.target.closest('button')) { lbImg.src=images[cur].src; lb.classList.add('open'); document.body.style.overflow='hidden'; }
-});
-document.getElementById('lb-close').onclick = () => { lb.classList.remove('open'); document.body.style.overflow=''; };
-document.getElementById('lb-prev').onclick = () => { cur=(cur-1+images.length)%images.length; lbImg.src=images[cur].src; setImg(cur); };
-document.getElementById('lb-next').onclick = () => { cur=(cur+1)%images.length; lbImg.src=images[cur].src; setImg(cur); };
-lb.addEventListener('click', e => { if(e.target===lb){ lb.classList.remove('open'); document.body.style.overflow=''; } });
-document.addEventListener('keydown', e => {
-    if(e.key==='Escape'){ lb.classList.remove('open'); document.body.style.overflow=''; }
-    if(lb.classList.contains('open')){
-        if(e.key==='ArrowLeft') document.getElementById('lb-prev').click();
-        if(e.key==='ArrowRight') document.getElementById('lb-next').click();
-    }
-});
-
-// ===== REACTION DEMO =====
-let likes = 24, dislikes = 3, liked = false;
-const likeBtn = document.getElementById('like-btn');
-const dislikeBtn = document.getElementById('dislike-btn');
-const likeCount = document.getElementById('like-count');
-const dislikeCount = document.getElementById('dislike-count');
-
-likeBtn.addEventListener('click', () => {
-    if (!liked) {
-        likes++; likeCount.textContent = likes;
-        liked = true; likeBtn.classList.add('active');
-        likeBtn.style.transform = 'scale(1.15)';
-        setTimeout(() => { likeBtn.style.transform = ''; }, 200);
-    } else {
-        likes--; likeCount.textContent = likes;
-        liked = false; likeBtn.classList.remove('active');
-    }
-});
-
-dislikeBtn.addEventListener('click', () => {
-    dislikes++; dislikeCount.textContent = dislikes;
-    dislikeBtn.style.transform = 'scale(1.15)';
-    setTimeout(() => {
-        dislikeBtn.style.transform = '';
-        dislikes--; dislikeCount.textContent = dislikes;
+  dislikeBtn.addEventListener("click", function () {
+    dislikes++;
+    dislikeCount.textContent = dislikes;
+    pop(dislikeBtn);
+    setTimeout(function () {
+      dislikes--;
+      dislikeCount.textContent = dislikes;
     }, 600);
-});
-
-// ===== SCROLL REVEAL =====
-const obs = new IntersectionObserver(entries => {
-    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
-}, { threshold: 0.1 });
-document.querySelectorAll('.reveal').forEach(el => obs.observe(el));
+  });
+})();
 </script>
 </body>
 </html>
